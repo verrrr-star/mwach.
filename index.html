@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Bahasa Inggris - Tema Laut</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #003366, #3399ff);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,50,0.5);
+    }
+    h1 {margin: 0;}
+    .quiz-container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+    }
+    .question {
+      margin-bottom: 15px;
+      padding: 15px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+    }
+    .question h3 {
+      margin-top: 0;
+    }
+    .options label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    button {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      border: none;
+      background: #ffcc00;
+      color: #000;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffdb4d;
+    }
+    #result {
+      text-align: center;
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: right;
+      padding: 5px 15px;
+      font-size: 12px;
+      color: #ddd;
+      position: fixed;
+      top: 0;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kuis Bahasa Inggris - Tema Laut 🌊</h1>
+    <p>Agreement & Disagreement, Continuous Events, Yes/No Questions, WH-Questions</p>
+  </header>
+
+  <footer>made by Galih</footer>
+
+  <div class="quiz-container" id="quiz"></div>
+  <button onclick="submitQuiz()">Selesai</button>
+  <div id="result"></div>
+
+  <script>
+    const quizData = [
+      // Agreement & Disagreement (1-10)
+      {q:"1. A: I think the sea is beautiful. B: ________",o:["Yes, I agree.","No, I don’t like sea.","Maybe not.","Never mind."],a:0},
+      {q:"2. A: Diving is scary. B: ________",o:["Yes, I agree.","I don’t think so.","Of course not.","Forget it."],a:1},
+      {q:"3. A: The beach is always fun. B: ________",o:["Yes, I agree.","No way.","I disagree with you.","Not true."],a:0},
+      {q:"4. A: Sharks are dangerous. B: ________",o:["I agree with you.","I disagree.","I’m not sure.","Let’s go."],a:0},
+      {q:"5. A: Dolphins are intelligent animals. B: ________",o:["I think so too.","I don’t think so.","Not really.","I can’t."],a:0},
+      {q:"6. A: Swimming is relaxing. B: ________",o:["Yes, I agree.","That’s wrong.","I disagree.","Never mind."],a:0},
+      {q:"7. A: The ocean is too big to explore. B: ________",o:["I totally agree.","No, I think it’s small.","Not at all.","That’s not right."],a:0},
+      {q:"8. A: Jellyfish are cute. B: ________",o:["Yes, I agree.","I don’t think so.","You’re right.","Exactly."],a:1},
+      {q:"9. A: We should protect the sea. B: ________",o:["I agree completely.","I don’t agree.","Not true.","Impossible."],a:0},
+      {q:"10. A: Fishing is boring. B: ________",o:["I agree.","I disagree.","I don’t care.","Forget it."],a:1},
+
+      // Continuous Events (11-20)
+      {q:"11. A: What are you doing? B: I _______ (swim) in the sea.",o:["am swim","am swimming","is swimming","are swimming"],a:1},
+      {q:"12. A: Look! The dolphins _______ (jump).",o:["are jumping","is jumping","am jumping","jump"],a:0},
+      {q:"13. A: Where is she? B: She _______ (play) with shells.",o:["is playing","are playing","am playing","plays"],a:0},
+      {q:"14. A: Listen! The whale _______ (sing).",o:["is singing","are singing","am singing","sing"],a:0},
+      {q:"15. A: What are the fishermen doing? B: They _______ (catch) fish.",o:["are catch","is catching","are catching","catch"],a:2},
+      {q:"16. A: He _______ (look) at the coral now.",o:["is looking","are looking","am looking","looks"],a:0},
+      {q:"17. A: The children _______ (play) on the beach.",o:["is playing","are playing","am playing","play"],a:1},
+      {q:"18. A: The sun _______ (shine) brightly.",o:["is shining","are shining","am shining","shine"],a:0},
+      {q:"19. A: We _______ (explore) the island now.",o:["are exploring","is exploring","am exploring","explores"],a:0},
+      {q:"20. A: She _______ (watch) the waves.",o:["is watching","are watching","am watching","watch"],a:0},
+
+      // Yes/No Questions (21-30)
+      {q:"21. A: Are you swimming now? B: ________",o:["Yes, I am.","No, he is.","Yes, she are.","Yes, it am."],a:0},
+      {q:"22. A: Is he fishing? B: ________",o:["Yes, he is.","No, I am not.","Yes, she is.","No, they are."],a:0},
+      {q:"23. A: Are they diving? B: ________",o:["Yes, they are.","No, he isn’t.","Yes, she are.","Not really."],a:0},
+      {q:"24. A: Is she collecting shells? B: ________",o:["Yes, she is.","No, they aren’t.","Yes, I am.","Not true."],a:0},
+      {q:"25. A: Are we sailing today? B: ________",o:["Yes, we are.","No, she isn’t.","Yes, he is.","No, I am not."],a:0},
+      {q:"26. A: Is the sun shining? B: ________",o:["Yes, it is.","No, I am not.","Yes, they are.","Not sure."],a:0},
+      {q:"27. A: Are the children swimming? B: ________",o:["Yes, they are.","No, she isn’t.","Yes, I am.","Not really."],a:0},
+      {q:"28. A: Is the fish moving? B: ________",o:["Yes, it is.","No, we aren’t.","Yes, they are.","Not true."],a:0},
+      {q:"29. A: Are we exploring the reef? B: ________",o:["Yes, we are.","No, she isn’t.","Yes, I am.","Not really."],a:0},
+      {q:"30. A: Is the boat sailing fast? B: ________",o:["Yes, it is.","No, they aren’t.","Yes, we are.","Not true."],a:0},
+
+      // WH-Questions (31-40)
+      {q:"31. A: What are you doing? B: I _______ (swim).",o:["am swimming","is swimming","are swim","swims"],a:0},
+      {q:"32. A: Where is he going? B: He _______ (go) to the beach.",o:["is going","are going","am going","goes"],a:0},
+      {q:"33. A: Who is she talking to? B: She _______ (talk) to her friend.",o:["is talking","are talking","am talking","talks"],a:0},
+      {q:"34. A: Why are they shouting? B: They _______ (see) a shark.",o:["are seeing","is seeing","am seeing","see"],a:0},
+      {q:"35. A: What are we looking at? B: We _______ (look) at the coral.",o:["are looking","is looking","am looking","look"],a:0},
+      {q:"36. A: What is the boy eating? B: He _______ (eat) ice cream.",o:["is eating","are eating","am eating","eat"],a:0},
+      {q:"37. A: Who is swimming in the sea? B: My friends _______ (swim).",o:["are swimming","is swimming","am swimming","swim"],a:0},
+      {q:"38. A: What is she holding? B: She _______ (hold) a starfish.",o:["is holding","are holding","am holding","holds"],a:0},
+      {q:"39. A: Where are the birds flying? B: They _______ (fly) over the ocean.",o:["are flying","is flying","am flying","fly"],a:0},
+      {q:"40. A: Why are you smiling? B: Because I _______ (enjoy) the view.",o:["am enjoying","is enjoying","are enjoying","enjoy"],a:0},
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+    quizData.forEach((item, index) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.innerHTML = `<h3>${item.q}</h3>`;
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+      item.o.forEach((opt, i) => {
+        optionsDiv.innerHTML += `
+          <label>
+            <input type="radio" name="q${index}" value="${i}"> ${opt}
+          </label>
+        `;
+      });
+      div.appendChild(optionsDiv);
+      quizContainer.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      quizData.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === item.a) {
+          score++;
+        }
+      });
+      document.getElementById('result').innerText = "Nilai Kamu: " + score + " / " + quizData.length;
+    }
+  </script>
+</body>
+</html>
